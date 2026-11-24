@@ -1,95 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795133746;
-	b=PdbTjfWuqwIW8DH0SVzgPIdD3z7FNzY1zbaCejo4oYUVaUN8s8ws1Na+qockLo36hz3M
-	 tmLkxYG9B335EDnkJcA3Rx7+aqBz62bQK6b3OsyfkgmBwzj2YwbXg586/aYbrM3uLpmfH
-	 v/2YmMG0wLss09NcFNzOTxEJ1ween2Cmgb8p5F9FPbbMgYZiXQLBasgPvZp+4sD1WJu8A
-	 0Ous6cyrvozEwSNT1n5AitMgRp0DpuE67OV9uj+LQc/DEFjWrpTY9K5IBYb3yKShhzQFJ
-	 ZqClSkH87lPiqIo5xpKZ6YsV0OLDvqFbDGsaHN6hbvvtJJOQTgKIDyD1JzZOAQAzN1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795133746;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795550023;
+	b=Nd0mPu+rdjctaR7N2zpRlrzfcsuy4CqSwH5lcJ8DVdncsuQTdSE88bWKhYdGOUcE9R05
+	 GVKrqwr5RQzF5uFNuh1/GK9ofSu8B1QCjbWZA3Qi7Q+UwYe7CRunWiItVyk1eBcVRIAwE
+	 mqxrAo8ypV9Uvo17jE7CrtRuQITHeAP28ix+CgQqIyDkZINvciuAIg1plFl2hVdkixmc4
+	 /3rY6nRzerHdRc6g88fI/Z93SJ1uObdDv8GTFGN8HQuP8WBip7SK7BCGd09UHKe2wu4xp
+	 8vKLvdFOY20ucMBBfjSXH4KYg9Kja7+6uhEV+QCJ5PKI+8IEZhf3tIn2uI+Hg5EMs3Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795550023;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=5NnsEKZh5J9oPualMt3cBXpMiMJ9/gtv35OevmgsCbc=;
-	b=H1UVTea3YWnJyH1Mz/JYu4XHx7tCC2v/nXs0UdFozhH7PsLDEbuKLi1HgkMBKM/X9QPQ
-	 SC5tQX7qsaiunK8CZfJ6xBygdEFkx4Ln10nZYEUn7nl39EgrWzRFaBRttTOjyryAH/iYq
-	 RM4bajjxka98ErHk2brw6wIsM2hrGj5uEreM3uGCYrJHKzyeJ2swAf90m19a+P5XgIQ4E
-	 yDSG7Jc0dTefHt2XGHtOzg9JCY721KBTnrZ3+7oNCxOrnCZvDb5Hv9RiRwiQwJEScp5eB
-	 RrjDg3KUVkcLL1AsXGn9A3wbOxmv++kZrf2SS4v+vtBSelc+TwbPTbaCiXqonYD4G3w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kj4hjFfK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6HADbYKdu2xT306wyzwyhObff3FiZPnfdL83SuaIOyY=;
+	b=N7aiXJnUvfXATaQWazl8PUjPIeqGdHz/eKxoF5XBIrCUcvdOw87yi82PBhue+EJFanYD
+	 JY+WJfB7fgKkjZxABDVipWOsZMxq4IiziF36Jg8wNq28/5M4HO+kQXs7zHloAuFVQz3eq
+	 R9V2NXt1NCHha2aGfMNbJ2PHHMLbCFdPLP8r2mIguF9vmPK3rX1e6DCPu6xn/0DrJnHzK
+	 2eZdJ76IZnbQSTn2flqgVAgMgQbKYvCFObAVxUiHQ6iKkYWhknaGMhw6lydK7JD2XAUyj
+	 m0Wiif5TN+7DVq9WKFeJIwV8FZx43xUnUNFiC8la8/ar6ovM0+E7kCDgIUYt0nl98xQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=t1QEptge;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC0FF606A320
-	for <ecryptfs@vger.kernel.org>; Fri, 20 Nov 2026 00:15:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC0FF606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40599606A323
+	for <ecryptfs@vger.kernel.org>; Tue, 24 Nov 2026 19:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40599606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kj4hjFfK
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67c0bd676eeso309037d50.3
-        for <ecryptfs@vger.kernel.org>; Thu, 19 Nov 2026 16:15:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795133745; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SRdYqEGDooocKFtzvzrWDoT92r7W8EfQvLgmN2suKe4BLO+niQ2LozVxdLV/jc45EM
-         CprIYCPDFwj25NIItLaiSXAonNnmvEig15jQMiwl+tcSQ9uQZyHju/b0mFngEh5UxCFm
-         OB/rYvGTtyc/jvtkj07AhB7WCRHsCeDjv7Pf0EdlR6QtAYS/hidA2ipbglMoTr+J5yxU
-         NWvbJnTFwcy788Id86e8tzdIEj4iT3S3Std6ab8QVUMQh/ZrxKZQx6MMPZTur+L5qvNY
-         Hpq715SL5cJj1RlJiQTt6BkXCH2uSXp3x51jKR7SKHCmXAGxv/gMbnaDybCil0IWTFE0
-         bceg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=5NnsEKZh5J9oPualMt3cBXpMiMJ9/gtv35OevmgsCbc=;
-        fh=VZIsjlek2ZNvd+GjJ4kIPtBls8/G+zGcXejeEwKpGYk=;
-        b=eZbfDwrLpFRSVP19halfIwio51Y7vJIWF3sa9ZXxtywINqMC3OFoiwOOfF20iiTh8l
-         VhIVlAsbWE+PFqP5aVCIzIOcsZjDHOmJzzFI6bqSoNW3GF8ygwMaADkzmEUVeOvcwyce
-         tcmqngRbz+Cak5ip92zq6ZVlX90CuRsS7eoo63irJnE6GvThAeQwXvpNjM+1upZBYbrM
-         VlDkzcCeHmh1QhlckTk5UVUzV7KpPKTwSV/avE7OdjzdmxuUFuOr32CZiJ8Ovnt/q/L+
-         l0O+stIdjMkfoUhBKDbDkA91jGgClgAk35OFO4cwMREjwvme6FeNAzE3TnBqLZgbywCU
-         bKNA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=t1QEptge
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so4063568f8f.1
+        for <ecryptfs@vger.kernel.org>; Tue, 24 Nov 2026 11:53:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795133745; x=1795738545; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5NnsEKZh5J9oPualMt3cBXpMiMJ9/gtv35OevmgsCbc=;
-        b=Kj4hjFfKWtlyfd2L9n/nVjS09V6tE+JlVHNf1LZAfxSooMx1RJKu9XyfPhsb0ct0mK
-         KexmT/on5zUlnb+1jSg6N5hno7uKegtQ5OvMmVjRBciQccq5KFAZz/SOaaA/8Y2wa2KA
-         tgN4u1BNA7dUKdsUzmISXR99zSDSBA4gzZIrMkjrWb2XWbuuK6K5ZqtVFazMk/LwiYIp
-         dnnB2GYQBJqbAvlbfjZDzDvYu+EuNvRtyjsCu0Z+axBpjEeC+bog2FoGh245JAX+S2Mi
-         2Hn3YsHAesmk4Mg89ru2j5jGlcGF/qCSSXEN+z+Nab9GK9HWx09pNSEYonLVJiMFMlQi
-         I3Fw==
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1795550020; x=1796154820; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6HADbYKdu2xT306wyzwyhObff3FiZPnfdL83SuaIOyY=;
+        b=t1QEptgeWUV5vvPcoMi7KuXUdZ3iJM3BsXI9pLiiSIn1uVRxP+askR9LrNU3F05bRa
+         5VmEoZRfanUqd5B6ZZVI/t4lsIFvN+IKyp1qwKuNDQjBkum66ZeOVtKphbs/BzyME6qi
+         1TSdHgj6KVKkCTA85aUWDEzEz3XdQCRkYpctqABhSd2Cu+s1bX/pBH0OwRHPKI9jCXf7
+         eEHsWy1ullx1k0tQlQZPYNF+DzkwGy2hKp9zRQfgRQTGLt0sf9Lwxgv69HHgA3M4Ez28
+         f9ftGdA/9gQSAqU1a2HVbt9CZEs8tx7EzJMWc+5+jwNav0xnBNl8+lgqFNp1/VyV9dt1
+         /Fww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795133745; x=1795738545;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5NnsEKZh5J9oPualMt3cBXpMiMJ9/gtv35OevmgsCbc=;
-        b=TuECVMJOlT90ACb/4W00aSCZaBgse/prJmH3ubyKlPdCFW7UGZD3AM9g3VbGnkEIB9
-         zc78bAncxzC/JMdIGIVycwbMuPwyJ48WZdZvDCotcMkRsjQ890KK1trDyBuwfbqVI3ZC
-         Jt9VW/0coYFGlf9HzYAVq5hmnc4EZypxpCTXKEr/wJDIbcL9Iqrigdr+l9BsLtGZ6Pu9
-         h49pbjyfq1buMbicZNYpVwXLaGRnOMvKxMYKDIUhPkkkLKLcGjGgj4AyCo/d3BdkGiVL
-         qEIdfN66+BriUA1S175KzLWd4gqRChafIKzYnT4ODh4N990bJ/FEidJoUr49wUvcezGS
-         irag==
-X-Gm-Message-State: APuU4Z/l3WEwRfAZNaBgo98iXdq1pTwKvAbqTMbDUw/qTdfaolGV18NP
-	EQX7y8R+XwNns7RmHgmt++b+TW2nZJvljd5DNHTw4gPiWfdP1sRN6zvuoztxI0neRfVQclySgFk
-	poCirRyCRWdtlWLC1lBScpqTKYLTPgnA=
-X-Gm-Gg: AZFdTZe0GD7ZMHt6WQ9pxMiMC5BCHxERrc46pJTbx+90c4ToQqAthj1Ck7NnSrBuPog
-	S4uEsMZykKkWrS9tXfyYT+FLL0sX97WxyJKFoK1YUPW4zPmzKCShkE+Vq69FR+/H8aJ3KwRHjAo
-	v90+oFd17pPZyFV5Wj7dFtO7qfcIaIXU5aCmnUNE/hwM25SSYP7NNOhRkY0WpF5YbhlY4djHnQU
-	rV0oet8x9S/zx1C8K2jAEAk1x6JbVUsQdJDJH5eVae94LYnvXnm7/pA9OImiAnEr7d0Tps08C8J
-	dFv/K2pEi2ePAG2MnHe/YzPTgpUTOXBQzDTGKuaTDtsYjQsXdbI2MqGIqi8DItQ+icvlfVwN/xe
-	tF8aF0WwWk/p2cbjXkXfA/S+84mdP45opVKl49tgcPmNrpgtpHpk4RZctxZj3tUxmWNbvOA==
-X-Received: by 2002:a05:690e:4507:10b0:67d:b449:857e with SMTP id
- 956f58d0204a3-67df42d0716mr398478d50.6.1795133744479; Thu, 19 Nov 2026
- 16:15:44 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795550020; x=1796154820;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6HADbYKdu2xT306wyzwyhObff3FiZPnfdL83SuaIOyY=;
+        b=XUasxlrZWuP83AKjJMhqz3yV3YhtnjbgWpBJpeyaFJqBCvgS9GXeHDdUR7XhDwTpDF
+         7jwkieVPP0s3RRiuBSu81Mv8K6eiNlwFrhL3I3jyHFGQxtkIVCwDTYqO2rqCey7vkCcb
+         1HGuiUwHkRfMG1CTyTnQ7pK2u0x3lO2MJWYWBV0dULdBCu98lume/4nu0qQsP4e/CmZO
+         GXtTH98Fqi/s169qWC+e9VEAg83mfY/pN7xEX5u7ISRyIygdgLCQIT6MMlH8J8bbsuG/
+         BO7rlpn6bWx6Jb4ATl6P9KgFHs0ATYrkUNRVvqO46ngBYnFac7yTpFYTd7dlSgsN9E5y
+         N6Jg==
+X-Forwarded-Encrypted: i=1; AL+hErHxEAkyMIjrANw7wxnB4/4Ih+fNVmkp0NlVZmTzcRhAL5KlBb+ggKJIw07qJtMVhP0WD/E0bg5vYA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8QLmfh9E1atEtqVOrfJw526fK5YL4JsrqB3ArAlGIs0lOFEWMT
+	x6E48nhcjVss8zOQlaMh9w7HE82ihGNeXx1/WsTFlb3f8FxsH3vSxA7kohBvUQpib66oTFz8Yo3
+	92TvhH4w/
+X-Gm-Gg: AZFdTZe1uU3KLbJmUIvbd76ynWzV/qspmi6zca5ooHBtwlkz5cdu1ueCnpCum7xya8C
+	zGEj+gG/10/HEKYwN7OuvlI63NqRKm17PFcNcw5Hbrm4N9hQYDrEiiHYsjCDg6Z8ZqgnIuYQw3C
+	l6XUeSpJwiIvJ1iIr/ODOvMWF3PA0+xKkZPaEp/4z7Dv3/iFdV5b/X3zOhxRULc4miQbupZ8vSF
+	Y3oeDQNkBFbbKogLJYr4tD3kDazVM+jBNSRZuDRaIg7NNkYUEhsIdZJKOq/Zc68pPzRMQKIohng
+	LAe+3wH5gwMWm8bWywedcOqzDgCO3jTFUSDjB5XYAXjQXKQ1Yqis1c4yE3TLNUO7vEvxfx6TmT2
+	5hQStZFaGiEXFnA9Pu/AXcREtHeEYKowqMx6VrGRmH14qnQu4KXjsZwVq+giwAj3V2ocbqhGG6K
+	4q5Smu3LEQLIR9S86cBAL7CvqeXqFWTQr98Rh3BLSpBFkjlJHaOP5IL6EDqzS5UW4Mlj8det8+8
+	o8i400uzgpQtFO8YXMyIQ96lNVlWT9M8bnnjuDUSLrLsKbK+MKMzowe9N77yNelFiamut1j6T57
+	/Pb0l2PcElxikH15bOFAf2pFn38+xVwCgiE+rTMPhw9aBRj31rxPaYbc2Ej6/XgrBpzR/VNowMe
+	KtT8AiDa40KOW3LRez6JOWNgZ8HXFA7reABRx
+X-Received: by 2002:a5d:64c8:0:b0:4a6:c5f4:cdf7 with SMTP id ffacd0b85a97d-4abaa976b7fmr28138906f8f.5.1795550020484;
+        Tue, 24 Nov 2026 11:53:40 -0800 (PST)
+Received: from alex-t14g7.lan (p200300cf572c2800fb4fa6aa0455ce36.dip0.t-ipconnect.de. [2003:cf:572c:2800:fb4f:a6aa:455:ce36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61f558sm30245471f8f.58.2026.11.24.11.53.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 24 Nov 2026 11:53:39 -0800 (PST)
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: code@tyhicks.com
+Cc: brauner@kernel.org,
+	ecryptfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	=?UTF-8?q?Frank=20Hsiao=20=E8=95=AD=E6=B3=95=E5=AE=A3?= <frankhsiao@qnap.com>,
+	Thorsten Blum <blum@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ecryptfs: refuse pseudo filesystems as a source
+Date: Tue, 24 Nov 2026 20:53:14 +0100
+Message-ID: <20261124195315.105369-1-alex@amutable.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: ecryptfs@vger.kernel.org
 List-Id: <ecryptfs.vger.kernel.org>
 List-Post: <mailto:ecryptfs@vger.kernel.org>
@@ -99,61 +101,35 @@ List-Unsubscribe: <mailto:ecryptfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ecryptfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jyothi Bommisetty <jyothi.b09052007@gmail.com>
-Date: Fri, 20 Nov 2026 10:47:38 +0530
-X-Gm-Features: AclHuK-zSHJ_pObok_tJ-4Y2XrXTXysJD4sBi2T9xMmKc9gIvRS2ziQuJ6HjFmk
-Message-ID: <CAOCJsgwxy9tYUuaP1jjjo=BfiqG-iGfTgL=E3530Oz01MX6jcA@mail.gmail.com>
-Subject: [PATCH] ecryptfs: fix use-after-free in mount cleanup
-To: code@tyhicks.com
-Cc: ecryptfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	syzbot+baa24e4b7e349e388442@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-When sget_fc() succeeds, it transfers ownership of fc->s_fs_info
-to the superblock and clears the filesystem context pointer.
+We shouldn't allow pseudo filesystems to be used as a data layer
+for ecryptfs the same way as we have forbidden this in many other
+places like loop, erofs, nvmet and acct [1].
 
-However, ecryptfs_get_tree() retains a local pointer to the same
-ecryptfs_sb_info. If super_setup_bdi() fails, deactivate_locked_super()
-can destroy the superblock and free this private data.
-
-The subsequent error cleanup then accesses the stale local pointer,
-resulting in a use-after-free.
-
-Clear the local sbi pointer immediately after sget_fc() succeeds,
-so the error cleanup does not access memory owned and freed by
-the superblock. Also remove the redundant call to
-ecryptfs_set_superblock_private(), since sget_fc() already assigns
-the superblock's private data.
-
-Fixes: 2ccde7c631f9 ("Clean ecryptfs ->get_sb() up")
-Reported-by: syzbot+baa24e4b7e349e388442@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=baa24e4b7e349e388442
-Signed-off-by: Jyothi Bommisetty <jyothi.b09052007@gmail.com>
+Link: https://lore.kernel.org/all/20261114-work-loop-pseudo-v2-0-98639a2286fb@kernel.org/ [1]
+Signed-off-by: Alexander Mikhalitsyn <alex@amutable.com>
 ---
- fs/ecryptfs/main.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ fs/ecryptfs/main.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/fs/ecryptfs/main.c b/fs/ecryptfs/main.c
-index 5f37cddb9..bfc125462 100644
+index 5f37cddb956f..471d4aff0e7d 100644
 --- a/fs/ecryptfs/main.c
 +++ b/fs/ecryptfs/main.c
-@@ -468,14 +468,12 @@ static int ecryptfs_get_tree(struct fs_context *fc)
-  goto out;
-  }
-
-+ /* sget_fc() transfers ownership of sbi to the superblock */
-+ sbi = NULL;
+@@ -500,6 +500,12 @@ static int ecryptfs_get_tree(struct fs_context *fc)
+ 		goto out_free;
+ 	}
+ 
++	if (d_real_inode(path.dentry)->i_sb->s_iflags & SB_I_PSEUDO) {
++		rc = -EINVAL;
++		printk(KERN_ERR "Mounting on pseudo filesystems disallowed\n");
++		goto out_free;
++	}
 +
-  rc = super_setup_bdi(s);
-  if (rc)
-  goto out1;
--
-- ecryptfs_set_superblock_private(s, sbi);
--
-- /* ->kill_sb() will take care of sbi after that point */
-- sbi = NULL;
-  s->s_op = &ecryptfs_sops;
-  s->s_xattr = ecryptfs_xattr_handlers;
-  set_default_d_op(s, &ecryptfs_dops);
+ 	if (ctx->check_ruid &&
+ 	    !uid_eq(d_inode(path.dentry)->i_uid, current_uid())) {
+ 		rc = -EPERM;
 -- 
-2.56.0
+2.47.3
+
