@@ -1,58 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795699673;
-	b=1gKlcKlbH+JCJk2jPi4oXQQ3zb72vdBHvr8psUp/tGDYO25Nf+wE5e6xnpQei98GklmV
-	 VTWW2d04yxpT0uEAAWHZsz4JM6MNyCGw8t22TNF+M2iojjfHkXC+ziaRbtK7q+4SpPUno
-	 f8BDhpfn5qjW62FrK12Vu1yebWnbQmplbaXxa28zMi0l5DZ23cH/x2xX0gofxSDtO8pVj
-	 NtQ7MBQUe2kY6npZIIp9zTU94BT3n899/zWU7HfmLFhy4Kly0Zlcce5yL3yLZ/oV/7eyJ
-	 aaUxYU5nTsi7nalNsL3QnqDGJcqoMeEshwfoO8EWoBBDYqBLCXd5IqhOky1PhTEKzuQ==
+	t=1795809305;
+	b=Am384H07+LGmG2bs5K6LHMjY5P3DVq4jEns0LZ9ch7HJtgUtf5HD4e5vLBRaxc0zqLq6
+	 FQfZnhNx0ykoN6DGiOPsISTkpVXB9iF/FJfefOGN71NmzXM4D3kWdUJIprKMiDaJwi/zV
+	 +C8kFTvjWeSsJ3xAbEzp3QsV6pG7DVLoYLpg01XBzno6pnBMw+Ndxydkiv1BaOnamHUlK
+	 7zYWWx7r6SJDZkfVF0YPQGfYj3abwr0xigotfudkS4P+BU6QE0JFN+vcWMPQFHFtcap6D
+	 SS9yjKe/chaNxdo6AL5yGLvAN1QpiV4lqfGDoD8rHgKpVg2XCABLK5K9wwL5DJwqunA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795699673;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=gzzgXOgo3+SNm0ByCjOvIm/1n5ybZt8er0jBZ3680yc=;
-	b=eXdF9XV9OPiJgW1PhtOjNpnxNGH5pNtLUQ4L0OufmplxHKc9h38LgojsIOCyoVJrUqMM
-	 GIIdCdRnm/yT/p7Aw55oTMSpvio+Wt+Bbcg+GOwvmwjQ/jAJEhPJzbLHmJmTs4y/l+CmP
-	 9OcST+yVfgLhlxUYST7ttrqTpb5U51UVCvuilm9TXBUdkYprBVhJdJj1tMbOjKGCFaOeP
-	 ZMMok8in4HNHOwNtevIkjBgaNiUnUOy6FIzv6twHy/JHbyZA1LCF9L1n/9cb8SUBTqT87
-	 oMyv1sY9278/6EybPKiu+FiLE+DXcrIO6+c1nfYUoQ0K/YYRkOkY+s9IqPRvOsZ4WRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795809305;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=3qVdKB6ysJiSAbj8SLymcIGNswAU+A4sxB14ghGct7M=;
+	b=YuF8g0VlqSEN3KAOFRvea5YEAvdoEm1OV9fs4iSQfxWCPMQQAzO5Gc+SgIXAaHr8lUVG
+	 bVYB9KdxEHbqMV63wwwmu9e8IIdwLr2zLwo1UmNTekmWU3WUzohjUuma8kKwruBxWHAKq
+	 ljByO5dp4tW8U2ZVjpuvsX368YELCLiAPPTWhRwsT1Sx5njpksl4xcy6dnfAb/Pd1Mzy6
+	 kZ0BviYYn0YoTldweQVrIOodjALVfI86XyUMs3GjHUqOVfWr0F6SfsnEJDXRvP+yYo+/4
+	 QsXTS01//EPcWWJSdJ9D3KyFQk+gqhoP4oexxWP8z/9xEcXWlMUy/crCg6QFmAQ59GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=11fuKA0Q;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OfgwHbng;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EDEA606A31C;
-	Thu, 26 Nov 2026 13:27:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EDEA606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F27606A31C
+	for <ecryptfs@vger.kernel.org>; Fri, 27 Nov 2026 19:55:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12F27606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=11fuKA0Q
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=gzzgXOgo3+SNm0ByCjOvIm/1n5ybZt8er0jBZ3680yc=;
-	b=11fuKA0QNmqBcJC+Z7+EDBDEdopqwlPjiHPaNdUAff+L4Rfg5ecopOB7c41g4dYkKVWnsOz+7
-	diR70qy0hMLD9NrzKzTwcexrrEJpSqnu718+skXXx/Va432+IohJ+HmaImsfXw3HGXjPhG8bwg/
-	N0Q+ahJUMGyTnAubGLSqDU0=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jZy4b4NSrzcZxn;
-	Thu, 26 Nov 2026 21:26:39 +0800 (CST)
-Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
-	by mail.maildlp.com (Postfix) with ESMTPS id 2EF9B4058C;
-	Thu, 26 Nov 2026 21:27:47 +0800 (CST)
-Received: from [10.67.110.140] (10.67.110.140) by
- whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 26 Nov 2026 21:27:38 +0800
-Message-ID: <2e7397bb-14fa-4d29-bfb5-620495a40245@huawei.com>
-Date: Thu, 26 Nov 2026 21:27:37 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OfgwHbng
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so77915685e9.1
+        for <ecryptfs@vger.kernel.org>; Fri, 27 Nov 2026 11:55:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795809303; x=1796414103; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3qVdKB6ysJiSAbj8SLymcIGNswAU+A4sxB14ghGct7M=;
+        b=OfgwHbngyoP01J2mXTqm0yZjJp119A+MugO2h36TV9PYJG/god+vKoHsBwVKykQaVq
+         Kf6vfsUOUux5wWmQDX92x2QgZHy5hje4OXK1VW6zTLOkOvyPIeV5PiepvuJlCXcv9W+4
+         YeD45yil0FOIcnucvld0/QyU6DaxFTITn1jQNLfIKiDmTHiV6CJic7Ju2VqnQqDpzn8p
+         WFMCRb98E6LCKdY3OyJ3cXO4fCsXieDlbX6H8XP6TWc7oyql7XghG7yNs5L0j3AcobAI
+         q+xETJUu5XZog1JY4pVnpgdVSRszns53gyPxaZX9Ae1tfRIGsdbUyxEt+ziWM3zFk9KD
+         0q8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795809303; x=1796414103;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3qVdKB6ysJiSAbj8SLymcIGNswAU+A4sxB14ghGct7M=;
+        b=g7OnA48KZGGuFiQF1gN5zqJCBY7yK01WRxXJ+ubu1QFmV0WmFG1PztQIiwGB0gdg9X
+         7TfP/fTh7mnOK6LHS6znz90zLVM2vkqyuPd9HzdyYMgaXxbgsmv43e0EEF0bKtUv3RLi
+         GCgDXupPaebx94i1iu/pJwmTjCpwZ77N+LJM6DR6kOq3V1vmk0XsXhCU3EdIP1d+9NoA
+         bfZYqqqUPzskPJ6CuSv1ZCf0mHy2z8moETx7vyMjkMKFo8moUIto/4H23alnYQhojXdJ
+         KdxXdLSUmTAfSpRDeRGza6jEHKJLSntdXPViJw5pBfiLO68oL1nvM3FfCGfHjMKLjbfe
+         OLTA==
+X-Gm-Message-State: APuU4Z81sMs9GBCXg3qVdwIkWOT8FDUMhvolOzJB9PlIeE/CnJDIjvvl
+	Qo/L9GW/wscUrhIpTmD9ei7i+ZTs1VvD9O5fWEcT9h0//HzuABbS9pA/
+X-Gm-Gg: AZFdTZf5ks/kzY92ZMkDQqTcSVz6oC6z6Xz53YR3ycIQimZXnbxnXgLwrEU81uDDV3Z
+	NVHhJ3gTTfpaGTmlg9eudAWjuvmhMlUOUA2y4xsA/k/HZk56pPzCX68c3xCbJ7ALu0Gm7NbfySf
+	tgyGo71BqeWTJD1oQ8Nr1k5ylA4Z7QlM8e5OAXYPWBn+wQNITwnqlTdRIQKDHKKMZgSlQTbPt0l
+	5stwJzoXn4ckLVVFHPHkSomEicuveiJHk2SKCPRZDFVnki7MdHfhkj9U5O04vH21WZPWeFZCgmj
+	fRe0YnOZsyYyygNe+GF4csSUp1NBcaZ4AZRE+8cSn3lQk1TSl/2PuiyZ/IHwBpSap39UXIGdLvK
+	lL7v2xjUOV6gw4KnDlxzgp2LOdS+K7Uys3gTamnjpL1qnOuayHbjnfrWnbqPKpKA0kqL8ZS83PR
+	rdcMx3XWi+kbPm645q+BTy0qncCIAYQkcNcS9gDyc674aS0HntUkruRT0I/dUMC/VZOH3GaSYjX
+	bMQaimecYIi3/NJ1ZOgnsJ/LvFUmbBFXznSs59cdqv0QcTRjGBMRHypLWXZkjwOSwXrldhjTQhg
+	BFaNzVfvyfPGZYArbTpgeVieRCiMsidb7s72tLYpDrjvpYaAmFEUGWY5a0yVrkGVuMd4c+1Biaf
+	ojMMvbjWILyMt/12Ee3PDg6DIj/b4L7g/TA2qD6QnN2lyI7CqfQ==
+X-Received: by 2002:a05:600c:1d86:b0:4bb:6a5a:7824 with SMTP id 5b1f17b1804b1-4bb8892099amr557005455e9.30.1795809303067;
+        Fri, 27 Nov 2026 11:55:03 -0800 (PST)
+Received: from DESKTOP-IR7J1S9.localdomain ([105.98.211.158])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b2c5sm702231675e9.5.2026.11.27.11.55.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 27 Nov 2026 11:55:02 -0800 (PST)
+From: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
+To: Tyler Hicks <code@tyhicks.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Thorsten Blum <thorsten.blum@linux.dev>
+Cc: ecryptfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jan Kara <jack@suse.cz>,
+	Seth Forshee <sforshee@kernel.org>,
+	Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
+Subject: [PATCH] ecryptfs: freeze protection fixes for ecryptfs
+Date: Fri, 27 Nov 2026 20:54:59 +0100
+Message-ID: <20261127195500.1414-1-drifabdelmalekmohamedsaid@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261114-kranich-banknoten-anheuern-5d0a2354a51d@brauner>
+References: <20261114-kranich-banknoten-anheuern-5d0a2354a51d@brauner>
 X-Mailing-List: ecryptfs@vger.kernel.org
 List-Id: <ecryptfs.vger.kernel.org>
 List-Post: <mailto:ecryptfs@vger.kernel.org>
@@ -62,93 +102,438 @@ List-Unsubscribe: <mailto:ecryptfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ecryptfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH -next -v4 01/17] fs: pass struct path to notify_change()
-To: Al Viro <viro@zeniv.linux.org.uk>
-CC: <mic@digikod.net>, <gnoack@google.com>, <paul@paul-moore.com>,
-	<brauner@kernel.org>, <jack@suse.cz>, <amir73il@gmail.com>,
-	<andrii@kernel.org>, <apparmor@lists.ubuntu.com>, <ast@kernel.org>,
-	<axboe@kernel.dk>, <bpf@vger.kernel.org>, <casey@schaufler-ca.com>,
-	<cel@kernel.org>, <cem@kernel.org>, <chenxiaosong@chenxiaosong.com>,
-	<code@tyhicks.com>, <corbet@lwn.net>, <Dai.Ngo@oracle.com>,
-	<dakr@kernel.org>, <daniel@iogearbox.net>, <dhowells@redhat.com>,
-	<dlemoal@kernel.org>, <dmitry.kasatkin@gmail.com>,
-	<driver-core@lists.linux.dev>, <dsterba@suse.com>,
-	<ecryptfs@vger.kernel.org>, <eddyz87@gmail.com>, <emil@etsalapatis.com>,
-	<eric.snowberg@oracle.com>, <exfat@lists.linux.dev>,
-	<georgia.garcia@canonical.com>, <gregkh@linuxfoundation.org>, <hch@lst.de>,
-	<hirofumi@mail.parknet.co.jp>, <hyc.lee@gmail.com>,
-	<ihor.solodrai@linux.dev>, <jlayton@kernel.org>, <jmorris@namei.org>,
-	<johan@kernel.org>, <john.fastabend@gmail.com>,
-	<john.johansen@canonical.com>, <jolsa@kernel.org>, <kpsingh@kernel.org>,
-	<linkinjeon@kernel.org>, <linux-api@vger.kernel.org>,
-	<linux-block@vger.kernel.org>, <linux-btrfs@vger.kernel.org>,
-	<linux-cifs@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<linux-fsdevel@vger.kernel.org>, <linux-integrity@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	<linux-nfs@vger.kernel.org>, <linux-security-module@vger.kernel.org>,
-	<linux-trace-kernel@vger.kernel.org>, <linux-unionfs@vger.kernel.org>,
-	<linux-xfs@vger.kernel.org>, <liubaolin12138@163.com>,
-	<martin.lau@linux.dev>, <mason@kernel.org>, <mathieu.desnoyers@efficios.com>,
-	<matt@bobrowski.net>, <memxor@gmail.com>, <mhiramat@kernel.org>,
-	<miklos@szeredi.hu>, <neil@brown.name>, <netfs@lists.linux.dev>,
-	<ntfs@lists.linux.dev>, <okorniev@redhat.com>, <omosnacek@gmail.com>,
-	<penguin-kernel@i-love.sakura.ne.jp>, <rafael@kernel.org>,
-	<rdunlap@infradead.org>, <roberto.sassu@huawei.com>, <rostedt@goodmis.org>,
-	<selinux@vger.kernel.org>, <senozhatsky@chromium.org>, <serge@hallyn.com>,
-	<sj1557.seo@samsung.com>, <skhan@linuxfoundation.org>, <song@kernel.org>,
-	<stephen.smalley.work@gmail.com>, <takedakn@nttdata.co.jp>, <tom@talpey.com>,
-	<yonghong.song@linux.dev>, <yuezhang.mo@sony.com>, <zohar@linux.ibm.com>,
-	<utilityemal77@gmail.com>, <lujialin4@huawei.com>
-References: <20261117150542.1169451-1-caixinchen1@huawei.com>
- <20261117150542.1169451-2-caixinchen1@huawei.com>
- <20261117183059.GP989762@ZenIV>
- <32b8d9c9-27d2-4da9-8618-ccfc44dee7a3@huawei.com>
- <20261119052339.GT989762@ZenIV>
-Content-Language: en-US
-From: Cai Xinchen <caixinchen1@huawei.com>
-In-Reply-To: <20261119052339.GT989762@ZenIV>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- whupemk100010.china.huawei.com (7.152.184.41)
 
-oh, I get it.
+The VFS only takes freeze protection on the eCryptfs superblock.
+Operations like mkdir, rename and chmod can still change the lower
+filesystem while it is frozen. On ext4 this can trigger a warning in
+ext4_journal_check_start().
 
-I think it would be better to use a new function, such as 
-notify_change_internal，
-to bypass this upperpath check, while retaining the inode check.
+Add helpers to take and drop write access on the lower mount. Take it
+before locking the lower inodes and drop it after unlocking.
 
-ovl_do_notify_change
-->notify_change_internal(...)
-     ->do_notify_change(..., true)
-          ->security_inode_setattr
-              if (!internal)
-                  security_path_setattr
+Use one helper for the lower notify_change() calls in setattr and
+truncate.
 
-But this leads me to possibly needing to split the inode LSM hooks and 
-the path
-LSM hooks.
+Use mnt_want_write_file() when writing the inode size xattr. The lower
+file is already open.
 
-On 11/19/2026 1:23 PM, Al Viro wrote:
-> On Wed, Nov 18, 2026 at 05:13:31PM +0800, Cai Xinchen wrote:
->> On whether we want the mount references at all: they are not for NTFS.
->> The path-based LSM hooks need them - Landlock's check walks the hierarchy
->> up from the object with path->mnt->mnt_root and follow_up(), for every
->> layer, and the idmap we pass has to be the one of the mount the path was
->> checked in.
-> Then it won't be happy with overlayfs ones:
->          upper_mnt = clone_private_mount(upperpath);
-> ...
->          upper_layer->mnt = upper_mnt;
-> in ovl_get_upper(),
->                  err = ovl_get_upper(sb, ofs, &layers[0], &ctx->upper);
-> in ovl_fill_super_creds()
-> combined with
-> static inline struct vfsmount *ovl_upper_mnt(struct ovl_fs *ofs)
-> {
->          return ofs->layers[0].mnt;
-> }
->
-> mean that the mount you get won't be attached to anything.  How (un)happy
-> would landlock be with that?
+Keep the new holds separate from kernel_write(). It takes its own freeze
+protection, and taking it twice on the same superblock can deadlock
+if a freeze is pending.
+
+Fixes: eb04c28288bb ("fs: Add freezing handling to mnt_want_write() / mnt_drop_write()")
+Signed-off-by: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
+---
+ fs/ecryptfs/crypto.c          |   4 ++
+ fs/ecryptfs/ecryptfs_kernel.h |  15 +++++
+ fs/ecryptfs/inode.c           | 121 +++++++++++++++++++++++++++-------
+ fs/ecryptfs/mmap.c            |   9 ++-
+ 4 files changed, 124 insertions(+), 25 deletions(-)
+
+diff --git a/fs/ecryptfs/crypto.c b/fs/ecryptfs/crypto.c
+index e67119b6029c..52fa02ed0fba 100644
+--- a/fs/ecryptfs/crypto.c
++++ b/fs/ecryptfs/crypto.c
+@@ -995,12 +995,16 @@ ecryptfs_write_metadata_to_xattr(struct dentry *ecryptfs_dentry,
+ 		goto out;
+ 	}
+ 
++	rc = ecryptfs_want_write(ecryptfs_dentry);
++	if (rc)
++		goto out;
+ 	inode_lock(lower_inode);
+ 	rc = __vfs_setxattr(&nop_mnt_idmap, lower_dentry, lower_inode,
+ 			    ECRYPTFS_XATTR_NAME, page_virt, size, 0);
+ 	if (!rc && ecryptfs_inode)
+ 		fsstack_copy_attr_all(ecryptfs_inode, lower_inode);
+ 	inode_unlock(lower_inode);
++	ecryptfs_drop_write(ecryptfs_dentry);
+ out:
+ 	return rc;
+ }
+diff --git a/fs/ecryptfs/ecryptfs_kernel.h b/fs/ecryptfs/ecryptfs_kernel.h
+index 58165928ed1e..aae51cb465c0 100644
+--- a/fs/ecryptfs/ecryptfs_kernel.h
++++ b/fs/ecryptfs/ecryptfs_kernel.h
+@@ -22,6 +22,7 @@
+ #include <linux/fs.h>
+ #include <linux/fs_stack.h>
+ #include <linux/hex.h>
++#include <linux/mount.h>
+ #include <linux/namei.h>
+ #include <linux/scatterlist.h>
+ #include <linux/hash.h>
+@@ -463,6 +464,20 @@ ecryptfs_superblock_to_private(struct super_block *sb)
+ 	return (struct ecryptfs_sb_info *)sb->s_fs_info;
+ }
+ 
++static inline int ecryptfs_want_write(struct dentry *dentry)
++{
++	struct ecryptfs_sb_info *sbi = ecryptfs_superblock_to_private(dentry->d_sb);
++
++	return mnt_want_write(sbi->lower_mnt);
++}
++
++static inline void ecryptfs_drop_write(struct dentry *dentry)
++{
++	struct ecryptfs_sb_info *sbi = ecryptfs_superblock_to_private(dentry->d_sb);
++
++	mnt_drop_write(sbi->lower_mnt);
++}
++
+ static inline void
+ ecryptfs_set_superblock_private(struct super_block *sb,
+ 				struct ecryptfs_sb_info *sb_info)
+diff --git a/fs/ecryptfs/inode.c b/fs/ecryptfs/inode.c
+index 48e520960d66..4bd767b4bd95 100644
+--- a/fs/ecryptfs/inode.c
++++ b/fs/ecryptfs/inode.c
+@@ -149,9 +149,14 @@ static int ecryptfs_do_unlink(struct inode *dir, struct dentry *dentry,
+ 	struct inode *lower_dir;
+ 	int rc;
+ 
++	rc = ecryptfs_want_write(dentry);
++	if (rc)
++		return rc;
+ 	lower_dentry = ecryptfs_start_removing_dentry(dentry);
+-	if (IS_ERR(lower_dentry))
+-		return PTR_ERR(lower_dentry);
++	if (IS_ERR(lower_dentry)) {
++		rc = PTR_ERR(lower_dentry);
++		goto out_drop_write;
++	}
+ 
+ 	lower_dir = lower_dentry->d_parent->d_inode;
+ 	rc = vfs_unlink(&nop_mnt_idmap, lower_dir, lower_dentry, NULL);
+@@ -166,6 +171,8 @@ static int ecryptfs_do_unlink(struct inode *dir, struct dentry *dentry,
+ 	end_removing(lower_dentry);
+ 	if (!rc)
+ 		d_drop(dentry);
++out_drop_write:
++	ecryptfs_drop_write(dentry);
+ 	return rc;
+ }
+ 
+@@ -273,8 +280,12 @@ ecryptfs_create(const struct mnt_idmap *idmap,
+ 	struct inode *ecryptfs_inode;
+ 	int rc;
+ 
++	rc = ecryptfs_want_write(ecryptfs_dentry);
++	if (rc)
++		return rc;
+ 	ecryptfs_inode = ecryptfs_do_create(directory_inode, ecryptfs_dentry,
+ 					    mode);
++	ecryptfs_drop_write(ecryptfs_dentry);
+ 	if (IS_ERR(ecryptfs_inode)) {
+ 		ecryptfs_printk(KERN_WARNING, "Failed to create file in"
+ 				"lower filesystem\n");
+@@ -436,9 +447,14 @@ static int ecryptfs_link(struct dentry *old_dentry, struct inode *dir,
+ 
+ 	file_size_save = i_size_read(d_inode(old_dentry));
+ 	lower_old_dentry = ecryptfs_dentry_to_lower(old_dentry);
++	rc = ecryptfs_want_write(new_dentry);
++	if (rc)
++		return rc;
+ 	lower_new_dentry = ecryptfs_start_creating_dentry(new_dentry);
+-	if (IS_ERR(lower_new_dentry))
+-		return PTR_ERR(lower_new_dentry);
++	if (IS_ERR(lower_new_dentry)) {
++		rc = PTR_ERR(lower_new_dentry);
++		goto out_drop_write;
++	}
+ 	lower_dir = lower_new_dentry->d_parent->d_inode;
+ 	rc = vfs_link(lower_old_dentry, &nop_mnt_idmap, lower_dir,
+ 		      lower_new_dentry, NULL);
+@@ -454,6 +470,8 @@ static int ecryptfs_link(struct dentry *old_dentry, struct inode *dir,
+ 	i_size_write(d_inode(new_dentry), file_size_save);
+ out_lock:
+ 	end_creating(lower_new_dentry);
++out_drop_write:
++	ecryptfs_drop_write(new_dentry);
+ 	return rc;
+ }
+ 
+@@ -473,9 +491,14 @@ static int ecryptfs_symlink(const struct mnt_idmap *idmap,
+ 	size_t encoded_symlen;
+ 	struct ecryptfs_mount_crypt_stat *mount_crypt_stat = NULL;
+ 
++	rc = ecryptfs_want_write(dentry);
++	if (rc)
++		return rc;
+ 	lower_dentry = ecryptfs_start_creating_dentry(dentry);
+-	if (IS_ERR(lower_dentry))
+-		return PTR_ERR(lower_dentry);
++	if (IS_ERR(lower_dentry)) {
++		rc = PTR_ERR(lower_dentry);
++		goto out_drop_write;
++	}
+ 	lower_dir = lower_dentry->d_parent->d_inode;
+ 
+ 	mount_crypt_stat = &ecryptfs_superblock_to_private(
+@@ -500,6 +523,8 @@ static int ecryptfs_symlink(const struct mnt_idmap *idmap,
+ 	end_creating(lower_dentry);
+ 	if (d_really_is_negative(dentry))
+ 		d_drop(dentry);
++out_drop_write:
++	ecryptfs_drop_write(dentry);
+ 	return rc;
+ }
+ 
+@@ -511,9 +536,14 @@ static struct dentry *ecryptfs_mkdir(const struct mnt_idmap *idmap, struct inode
+ 	struct dentry *lower_dir_dentry;
+ 	struct inode *lower_dir;
+ 
++	rc = ecryptfs_want_write(dentry);
++	if (rc)
++		return ERR_PTR(rc);
+ 	lower_dentry = ecryptfs_start_creating_dentry(dentry);
+-	if (IS_ERR(lower_dentry))
+-		return lower_dentry;
++	if (IS_ERR(lower_dentry)) {
++		rc = PTR_ERR(lower_dentry);
++		goto out_drop_write;
++	}
+ 	lower_dir_dentry = dget(lower_dentry->d_parent);
+ 	lower_dir = lower_dir_dentry->d_inode;
+ 	lower_dentry = vfs_mkdir(&nop_mnt_idmap, lower_dir,
+@@ -535,6 +565,8 @@ static struct dentry *ecryptfs_mkdir(const struct mnt_idmap *idmap, struct inode
+ 	end_creating(lower_dentry);
+ 	if (d_really_is_negative(dentry))
+ 		d_drop(dentry);
++out_drop_write:
++	ecryptfs_drop_write(dentry);
+ 	return ERR_PTR(rc);
+ }
+ 
+@@ -544,9 +576,14 @@ static int ecryptfs_rmdir(struct inode *dir, struct dentry *dentry)
+ 	struct inode *lower_dir;
+ 	int rc;
+ 
++	rc = ecryptfs_want_write(dentry);
++	if (rc)
++		return rc;
+ 	lower_dentry = ecryptfs_start_removing_dentry(dentry);
+-	if (IS_ERR(lower_dentry))
+-		return PTR_ERR(lower_dentry);
++	if (IS_ERR(lower_dentry)) {
++		rc = PTR_ERR(lower_dentry);
++		goto out_drop_write;
++	}
+ 	lower_dir = lower_dentry->d_parent->d_inode;
+ 
+ 	rc = vfs_rmdir(&nop_mnt_idmap, lower_dir, lower_dentry, NULL);
+@@ -558,6 +595,8 @@ static int ecryptfs_rmdir(struct inode *dir, struct dentry *dentry)
+ 	end_removing(lower_dentry);
+ 	if (!rc)
+ 		d_drop(dentry);
++out_drop_write:
++	ecryptfs_drop_write(dentry);
+ 	return rc;
+ }
+ 
+@@ -569,9 +608,14 @@ ecryptfs_mknod(const struct mnt_idmap *idmap, struct inode *dir,
+ 	struct dentry *lower_dentry;
+ 	struct inode *lower_dir;
+ 
++	rc = ecryptfs_want_write(dentry);
++	if (rc)
++		return rc;
+ 	lower_dentry = ecryptfs_start_creating_dentry(dentry);
+-	if (IS_ERR(lower_dentry))
+-		return PTR_ERR(lower_dentry);
++	if (IS_ERR(lower_dentry)) {
++		rc = PTR_ERR(lower_dentry);
++		goto out_drop_write;
++	}
+ 	lower_dir = lower_dentry->d_parent->d_inode;
+ 
+ 	rc = vfs_mknod(&nop_mnt_idmap, lower_dir, lower_dentry, mode, dev, NULL);
+@@ -586,6 +630,8 @@ ecryptfs_mknod(const struct mnt_idmap *idmap, struct inode *dir,
+ 	end_creating(lower_dentry);
+ 	if (d_really_is_negative(dentry))
+ 		d_drop(dentry);
++out_drop_write:
++	ecryptfs_drop_write(dentry);
+ 	return rc;
+ }
+ 
+@@ -616,9 +662,12 @@ ecryptfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 	rd.mnt_idmap  = &nop_mnt_idmap;
+ 	rd.old_parent = lower_old_dir_dentry;
+ 	rd.new_parent = lower_new_dir_dentry;
+-	rc = start_renaming_two_dentries(&rd, lower_old_dentry, lower_new_dentry);
++	rc = ecryptfs_want_write(old_dentry);
+ 	if (rc)
+ 		return rc;
++	rc = start_renaming_two_dentries(&rd, lower_old_dentry, lower_new_dentry);
++	if (rc)
++		goto out_drop_write;
+ 
+ 	rc = vfs_rename(&rd);
+ 	if (rc)
+@@ -631,6 +680,8 @@ ecryptfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 		fsstack_copy_attr_all(old_dir, d_inode(lower_old_dir_dentry));
+ out_lock:
+ 	end_renaming(&rd);
++out_drop_write:
++	ecryptfs_drop_write(old_dentry);
+ 	return rc;
+ }
+ 
+@@ -718,6 +769,22 @@ upper_size_to_lower_size(struct ecryptfs_crypt_stat *crypt_stat,
+ 	return lower_size;
+ }
+ 
++static int ecryptfs_notify_change(struct dentry *dentry, struct iattr *lower_ia)
++{
++	struct dentry *lower_dentry = ecryptfs_dentry_to_lower(dentry);
++	struct inode *lower_inode = d_inode(lower_dentry);
++	int rc;
++
++	rc = ecryptfs_want_write(dentry);
++	if (rc)
++		return rc;
++	inode_lock(lower_inode);
++	rc = notify_change(&nop_mnt_idmap, lower_dentry, lower_ia, NULL);
++	inode_unlock(lower_inode);
++	ecryptfs_drop_write(dentry);
++	return rc;
++}
++
+ /**
+  * __ecryptfs_truncate
+  * @dentry: The ecryptfs layer dentry
+@@ -732,7 +799,6 @@ upper_size_to_lower_size(struct ecryptfs_crypt_stat *crypt_stat,
+  */
+ static int __ecryptfs_truncate(struct dentry *dentry, const struct iattr *ia)
+ {
+-	struct dentry *lower_dentry = ecryptfs_dentry_to_lower(dentry);
+ 	struct inode *inode = d_inode(dentry);
+ 	struct ecryptfs_crypt_stat *crypt_stat;
+ 	loff_t i_size = i_size_read(inode);
+@@ -820,9 +886,7 @@ static int __ecryptfs_truncate(struct dentry *dentry, const struct iattr *ia)
+ 	lower_ia.ia_size = lower_size_after_truncate;
+ set_size:
+ 	lower_ia.ia_valid |= ATTR_SIZE;
+-	inode_lock(d_inode(lower_dentry));
+-	rc = notify_change(&nop_mnt_idmap, lower_dentry, &lower_ia, NULL);
+-	inode_unlock(d_inode(lower_dentry));
++	rc = ecryptfs_notify_change(dentry, &lower_ia);
+ out:
+ 	ecryptfs_put_lower_file(inode);
+ 	return rc;
+@@ -873,7 +937,6 @@ static int ecryptfs_setattr(const struct mnt_idmap *idmap,
+ 			    struct dentry *dentry, struct iattr *ia)
+ {
+ 	struct inode *inode = d_inode(dentry);
+-	struct dentry *lower_dentry = ecryptfs_dentry_to_lower(dentry);
+ 	struct inode *lower_inode = ecryptfs_inode_to_lower(inode);
+ 	struct ecryptfs_crypt_stat *crypt_stat;
+ 	int rc;
+@@ -928,11 +991,7 @@ static int ecryptfs_setattr(const struct mnt_idmap *idmap,
+ 		struct iattr lower_ia;
+ 
+ 		ecryptfs_iattr_to_lower(&lower_ia, ia);
+-
+-		inode_lock(d_inode(lower_dentry));
+-		rc = notify_change(&nop_mnt_idmap, lower_dentry, &lower_ia,
+-				NULL);
+-		inode_unlock(d_inode(lower_dentry));
++		rc = ecryptfs_notify_change(dentry, &lower_ia);
+ 	}
+ out:
+ 	fsstack_copy_attr_all(inode, lower_inode);
+@@ -1000,9 +1059,13 @@ ecryptfs_setxattr(struct dentry *dentry, struct inode *inode,
+ 		rc = -EOPNOTSUPP;
+ 		goto out;
+ 	}
++	rc = ecryptfs_want_write(dentry);
++	if (rc)
++		goto out;
+ 	inode_lock(lower_inode);
+ 	rc = __vfs_setxattr_locked(&nop_mnt_idmap, lower_dentry, name, value, size, flags, NULL);
+ 	inode_unlock(lower_inode);
++	ecryptfs_drop_write(dentry);
+ 	if (!rc && inode)
+ 		fsstack_copy_attr_all(inode, lower_inode);
+ out:
+@@ -1066,9 +1129,13 @@ static int ecryptfs_removexattr(struct dentry *dentry, struct inode *inode,
+ 		rc = -EOPNOTSUPP;
+ 		goto out;
+ 	}
++	rc = ecryptfs_want_write(dentry);
++	if (rc)
++		goto out;
+ 	inode_lock(lower_inode);
+ 	rc = __vfs_removexattr(&nop_mnt_idmap, lower_dentry, name);
+ 	inode_unlock(lower_inode);
++	ecryptfs_drop_write(dentry);
+ out:
+ 	return rc;
+ }
+@@ -1084,7 +1151,11 @@ static int ecryptfs_fileattr_set(const struct mnt_idmap *idmap,
+ 	struct dentry *lower_dentry = ecryptfs_dentry_to_lower(dentry);
+ 	int rc;
+ 
++	rc = ecryptfs_want_write(dentry);
++	if (rc)
++		return rc;
+ 	rc = vfs_fileattr_set(&nop_mnt_idmap, lower_dentry, fa);
++	ecryptfs_drop_write(dentry);
+ 	fsstack_copy_attr_all(d_inode(dentry), d_inode(lower_dentry));
+ 
+ 	return rc;
+@@ -1105,8 +1176,12 @@ static int ecryptfs_set_acl(const struct mnt_idmap *idmap,
+ 	struct dentry *lower_dentry = ecryptfs_dentry_to_lower(dentry);
+ 	struct inode *lower_inode = d_inode(lower_dentry);
+ 
++	rc = ecryptfs_want_write(dentry);
++	if (rc)
++		return rc;
+ 	rc = vfs_set_acl(&nop_mnt_idmap, lower_dentry,
+ 			 posix_acl_xattr_name(type), acl);
++	ecryptfs_drop_write(dentry);
+ 	if (!rc)
+ 		fsstack_copy_attr_all(d_inode(dentry), lower_inode);
+ 	return rc;
+diff --git a/fs/ecryptfs/mmap.c b/fs/ecryptfs/mmap.c
+index 07a6c8448100..8daba46907fd 100644
+--- a/fs/ecryptfs/mmap.c
++++ b/fs/ecryptfs/mmap.c
+@@ -375,8 +375,8 @@ static int ecryptfs_write_inode_size_to_xattr(struct inode *ecryptfs_inode)
+ {
+ 	ssize_t size;
+ 	void *xattr_virt;
+-	struct dentry *lower_dentry =
+-		ecryptfs_inode_to_private(ecryptfs_inode)->lower_file->f_path.dentry;
++	struct file *lower_file = ecryptfs_inode_to_private(ecryptfs_inode)->lower_file;
++	struct dentry *lower_dentry = lower_file->f_path.dentry;
+ 	struct inode *lower_inode = d_inode(lower_dentry);
+ 	int rc;
+ 
+@@ -391,6 +391,9 @@ static int ecryptfs_write_inode_size_to_xattr(struct inode *ecryptfs_inode)
+ 		rc = -ENOMEM;
+ 		goto out;
+ 	}
++	rc = mnt_want_write_file(lower_file);
++	if (rc)
++		goto out_free;
+ 	inode_lock(lower_inode);
+ 	size = __vfs_getxattr(lower_dentry, lower_inode, ECRYPTFS_XATTR_NAME,
+ 			      xattr_virt, PAGE_SIZE);
+@@ -400,9 +403,11 @@ static int ecryptfs_write_inode_size_to_xattr(struct inode *ecryptfs_inode)
+ 	rc = __vfs_setxattr(&nop_mnt_idmap, lower_dentry, lower_inode,
+ 			    ECRYPTFS_XATTR_NAME, xattr_virt, size, 0);
+ 	inode_unlock(lower_inode);
++	mnt_drop_write_file(lower_file);
+ 	if (rc)
+ 		printk(KERN_ERR "Error whilst attempting to write inode size "
+ 		       "to lower file xattr; rc = [%d]\n", rc);
++out_free:
+ 	kmem_cache_free(ecryptfs_xattr_cache, xattr_virt);
+ out:
+ 	return rc;
+-- 
+2.47.3
+
