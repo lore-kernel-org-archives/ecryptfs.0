@@ -1,170 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.108.82.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132161;
-	b=uDMG8BQc5SJplfUA+zzWd9HrWMxjG2pL8YuA6zhqMR5wBa1/57XusBbS0y7B1bzj8T8B
-	 Z5eDaalMLtZ9Gdq7FzcIRIfwi2YR+eqvBBS+XgTrrmkpd+KYDpO2xerMDYA+y0eVKuTi8
-	 YWqAbTrxAzD1UcxN48M1GoMYyIRQ564tOmJz6s/O7IwAsU4Bq4TB1ZNsFzqyNWZpHjSyl
-	 zooTMzZMvKYyB59W2Nw0AHuycezQMC8iTyWSoqDd/7ot8Lj1DNTku1Bpa/6AQIe2X3yaO
-	 WUa7aaP57ti6cozg2G8i3aZ71zuHpvrOtAUDKQyGDfPkFSW1UTO+FKD0GjkergUK9Ww==
+	t=1796181339;
+	b=BOCksoRWlWCJkAGHOTq5VK1V18zTntN2CDdYkxP17tbs+7rjwKYhw4cymaCpwKIZiRlw
+	 /2pQ9kDpABojTZUYgAMV8x6aPuUOyGkp+EMEHBIIM/xtUzhQEH0mXf8kJi4WXNZzu1C+2
+	 8X1HjPzINbVYjygSjuwQg9JQt48vPnkGh4gz45nqSkk2JKAI2rUjCF9kyU1hD3iXF0Aij
+	 hJxrdsU4IFHIVSDhKvQMWsfHhaGtu7WfhqqOxjXk/bjS+mUuIGFX7tIUcCQAxPpYpfqEd
+	 LsrUqtW+jcnD3jAKgukzdLXxnUZyw6ThUkrY+bShIjtLcmGbQjkAcGLsmxKVkryHrdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132161;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:In-Reply-To:
-	 References:From:Date:Subject:To:Cc;
-	bh=Upe/6pc9vtWlRDSLy+85XX1qHQS7hFnGGqSsX+HLUYw=;
-	b=b5mD0D1NC7SZni4cuqTwkCllwNf5yJPHdN93vcQJ02H0joVqGVh9im83MvDRcGwe8oQA
-	 URNUVDTL0T0jlLmOAlO7H+fK++Q+Wud8MyZ5JFucG5gk0WTA5iP30pNXgb/NuIeBbUuGz
-	 OfHsqAGuRUgZmic2UBEYNJrp8zDou/ltRq6UKFty6g5awv2FyEw3mTBNLjfkHri6gh0dy
-	 5jdy4pvE44RNRwCnLMclPDlxg3THM41m6lx2JUJyGUocHEbT0A2cs5s7TrkMSyW/35Dus
-	 7btliHng4GX8P7p39OHE22IuDwV0oYokCjDtA4RGacOV3Smo5g/z5RDz8qJWmf1RP9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181339;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kGi0BXqiXtzeJkySPvyRoBCp6pSyJjx7itfRCAdRoBs=;
+	b=uT9rUPNO5BJwQ3LXu8KkdjjQBhSoYZRBAIVYZl1kotpBV8GMl16Z5P6XEU05+GgYk/uN
+	 s83/sPXvgNm+Em6xDX/I+hg0yvJMKvKhrdZif4DH0+U1BwV91V6AsikuWiyhue41wyklw
+	 R5nYLK4FXl+ehUGcIohCU2PzpwQcnK6GX3v8hjr4CyOtAaJWbhwwxCMGbWE+vvCob63Mx
+	 zF9OINZvQgeoN9bQBb/RRSPn15W/4So92VUqyWURQWHeRPjWmbHnCedFQm9Ieu6Boy+Vw
+	 eZUAMXPJJBfg2iMBpTQNmwb+hrp6AJQRYgxwc+PtoHXpe2eztdm7B2diaKOqNefqirA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=massivetech.ru;
-	spf=pass smtp.mailfrom=massivetech.ru;
-	dkim=pass header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=BQNPf6MI;
-	arc=none smtp.remote-ip=89.108.82.222
-Received: from mail.shopvds.ru (mail.shopvds.ru [89.108.82.222])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSh4IV9k;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7888606A33B;
-	Tue,  1 Dec 2026 13:35:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7888606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=massivetech.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=massivetech.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0334F606A31A
+	for <ecryptfs@vger.kernel.org>; Wed,  2 Dec 2026 03:15:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0334F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=BQNPf6MI
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=massivetech.ru; s=dkim; h=Cc:To:Subject:Date:From:References:In-Reply-To:
-	Message-ID:Sender:Reply-To:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=Upe/6pc9vtWlRDSLy+85XX1qHQS7hFnGGqSsX+HLUYw=; b=BQNPf6MIU0HmF++yhrWsV5Gsuf
-	Cda7rxbThtw2xK3W/60w2P4/N0jXfky8p6BB2wwVc+gJSHxb2uTwto95fC4759KyWQceOTBiMVadh
-	aOF/NvWc8Ms0PrNEpTu1nThtA6EoR7TgL5vUnK7IgEiTXmRTDDUOv3RfNHKgIKoXJdn1SCDDn2EPM
-	SiL0mhAh3n3r8lknt6/CI6KlPM/LDifZSxeAv0ztLAZxTplkgmFiRjJNnf1neAk8M5UrfWLQvucf8
-	aG8RnwyBG+5pNUNC1Ros7Bw+kXtyTEFo+vmVZjvXK3ReqYDtvoBebZin+CdzweTr3cCHKln+PWdMu
-	FPUs0tFg==;
-Received: from root by panel.shopvds.ru with local (Exim 4.97)
-	(envelope-from <info@massivetech.ru>)
-	id 1xYO0Q-0000000FxHn-1JYi;
-	Tue, 01 Dec 2026 16:34:50 +0300
-Message-ID: <66c696d294765fa5692ba07a5dcc4e7a2b41887f.1796132090.git.info@massivetech.ru>
-In-Reply-To: <cover.1796132090.git.info@massivetech.ru>
-References: <cover.1796132090.git.info@massivetech.ru>
-From: Konstantin Adzer <info@massivetech.ru>
-Date: Tue, 1 Dec 2026 16:06:10 +0300
-Subject: [PATCH 2/3] hfs: return ERR_PTR() from hfs_iget()
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-    Christian Brauner <brauner@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-    Shuah Khan <skhan@linuxfoundation.org>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    Dan Williams <djbw@kernel.org>,
-    Vishal Verma <vishal.l.verma@intel.com>,
-    Dave Jiang <dave.jiang@intel.com>,
-    Alison Schofield <alison.schofield@intel.com>,
-    Eric Van Hensbergen <ericvh@kernel.org>,
-    Latchesar Ionkov <lucho@ionkov.net>,
-    Dominique Martinet <asmadeus@codewreck.org>,
-    Christian Schoenebeck <linux_oss@crudebyte.com>,
-    David Sterba <dsterba@suse.com>,
-    David Howells <dhowells@redhat.com>,
-    Marc Dionne <marc.dionne@auristor.com>,
-    Luis de Bethencourt <luisbg@kernel.org>,
-    Salah Triki <salah.triki@gmail.com>,
-    Chris Mason <mason@kernel.org>,
-    Ilya Dryomov <idryomov@gmail.com>,
-    Alex Markuze <amarkuze@redhat.com>,
-    Xiubo Li <xiubo.li@clyso.com>,
-    Viacheslav Dubeyko <slava@dubeyko.com>,
-    Jan Harkes <jaharkes@cs.cmu.edu>,
-    coda@cs.cmu.edu,
-    Nicolas Pitre <nico@fluxnic.net>,
-    Tyler Hicks <code@tyhicks.com>,
-    Gao Xiang <xiang@kernel.org>,
-    Chao Yu <chao@kernel.org>,
-    Yue Hu <zbestahu@gmail.com>,
-    Jingbo Xu <jefflexu@163.com>,
-    Sandeep Dhavale <dhavale@google.com>,
-    Hongbo Li <hongbohbli@tencent.com>,
-    Chunhai Guo <guochunhai@vivo.com>,
-    Jan Kara <jack@suse.cz>,
-    "Theodore Ts'o" <tytso@mit.edu>,
-    Andreas Dilger <adilger.kernel@dilger.ca>,
-    Baokun Li <libaokun@linux.alibaba.com>,
-    Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-    "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-    Zhang Yi <yi.zhang@huawei.com>,
-    Jaegeuk Kim <jaegeuk@kernel.org>,
-    Miklos Szeredi <miklos@szeredi.hu>,
-    Andreas Gruenbacher <agruenba@redhat.com>,
-    John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-    Yangtao Li <frank.li@vivo.com>,
-    Richard Weinberger <richard@nod.at>,
-    Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-    Johannes Berg <johannes@sipsolutions.net>,
-    Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>,
-    David Woodhouse <dwmw2@infradead.org>,
-    Dave Kleikamp <shaggy@kernel.org>,
-    Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-    Tejun Heo <tj@kernel.org>,
-    Trond Myklebust <trondmy@kernel.org>,
-    Anna Schumaker <anna@kernel.org>,
-    Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-    Namjae Jeon <linkinjeon@kernel.org>,
-    Hyunchul Lee <hyc.lee@gmail.com>,
-    Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-    Mark Fasheh <mark@fasheh.com>,
-    Joel Becker <jlbec@evilplan.org>,
-    Joseph Qi <joseph.qi@linux.alibaba.com>,
-    Heming Zhao <heming.zhao@suse.com>,
-    Mike Marshall <hubcap@omnibond.com>,
-    Martin Brandenburg <martin@omnibond.com>,
-    Amir Goldstein <amir73il@gmail.com>,
-    Anders Larsen <al@alarsen.net>,
-    Paulo Alcantara <pc@manguebit.org>,
-    Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-    Shyam Prasad N <sprasad@microsoft.com>,
-    Tom Talpey <tom@talpey.com>,
-    Bharath SM <bharathsm@microsoft.com>,
-    Phillip Lougher <phillip@squashfs.org.uk>,
-    Zhihao Cheng <chengzhihao1@huawei.com>,
-    Jori Koolstra <jkoolstra@xs4all.nl>,
-    Damien Le Moal <dlemoal@kernel.org>,
-    Naohiro Aota <naohiro.aota@wdc.com>,
-    Johannes Thumshirn <jth@kernel.org>,
-    Johannes Weiner <hannes@cmpxchg.org>,
-    "Michal Koutný" <mkoutny@suse.com>,
-    linux-doc@vger.kernel.org,
-    nvdimm@lists.linux.dev,
-    linux-cxl@vger.kernel.org,
-    v9fs@lists.linux.dev,
-    linux-fsdevel@vger.kernel.org,
-    linux-afs@lists.infradead.org,
-    linux-kernel@vger.kernel.org,
-    linux-btrfs@vger.kernel.org,
-    ceph-devel@vger.kernel.org,
-    codalist@coda.cs.cmu.edu,
-    ecryptfs@vger.kernel.org,
-    linux-erofs@lists.ozlabs.org,
-    linux-ext4@vger.kernel.org,
-    linux-f2fs-devel@lists.sourceforge.net,
-    fuse-devel@lists.linux.dev,
-    gfs2@lists.linux.dev,
-    linux-um@lists.infradead.org,
-    linux-mtd@lists.infradead.org,
-    jfs-discussion@lists.sourceforge.net,
-    driver-core@lists.linux.dev,
-    linux-nfs@vger.kernel.org,
-    linux-nilfs@vger.kernel.org,
-    ntfs@lists.linux.dev,
-    ntfs3@lists.linux.dev,
-    ocfs2-devel@lists.linux.dev,
-    devel@lists.orangefs.org,
-    linux-unionfs@vger.kernel.org,
-    linux-cifs@vger.kernel.org,
-    samba-technical@lists.samba.org,
-    cgroups@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSh4IV9k
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48dee593f18so11920039f8f.3
+        for <ecryptfs@vger.kernel.org>; Tue, 01 Dec 2026 19:15:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796181337; x=1796786137; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kGi0BXqiXtzeJkySPvyRoBCp6pSyJjx7itfRCAdRoBs=;
+        b=jSh4IV9kw1rQqLhnlXNK+HgI8y6TD7OwBREQqZGHhLF1W3/qH3Y7rqp5gsAyGwm5Qd
+         FRJh6IHACbcFkx0XtLVWcOqvNhIuXGuHZ6eRqMm6HmcnFrL6Sjn9RjmSyXHjnhCYXWhQ
+         oryWIJXJtNsb+SLff0DUnWZQw8Ozc+NcIr2i50GviYZ08hKbtaYAAmAeX9VPOua0bOui
+         9D6Hjux+We0LrZwSDZi5pbbsYFbYwkwWwsfkK87opJnarGlFUcJ2mj54/IF+z+U6QAWL
+         LvW8FTsu/2yz7w8Y8tEoU569gL8KD0QOM6rZ/uHL+OFkMuApmfD1tcYHYQS9e2H24oa/
+         rmVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796181337; x=1796786137;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kGi0BXqiXtzeJkySPvyRoBCp6pSyJjx7itfRCAdRoBs=;
+        b=SCyJz9IcoQPy29KX9bLbZUNZTzfPgWnkjVjhntuzSTJZYE/I9+0xXhUTarnxScvDKk
+         EhqZf7w7jOXNVKTQZbNbLP8gFscsqtRKmktuCAjIBZVmcd2o9DwWnyXVKq2BVtRkuYwB
+         CptVq/V7mnl+DHDWDmDE7ZSrWhI/giNLI9JaeUsFFi6Och5FziLUzPXL1ioq54HOOOd4
+         cTLOQ0yeb1jpenfe+4jh73gHY9fkRlbZhJgUl+Wd8OM3Ig89M5gfgV8xb5/67RuhcKz9
+         2pWj3R1lvorvRl9yeSYpbA7VwQQ+xSoUxSGW7xatmLQ25CtcZ7TfBl7Z8Uf3QVwPsjv9
+         aOhQ==
+X-Forwarded-Encrypted: i=1; AL+hErHh7sduyHtW8U1FNf7WEdqTh3PBnWTHPS1ufgMd737kotsD+f4z+pKBbLVMQBn/VTJPdGeWTr5sJA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z89jXptiauR2FRrwiU8vQV5Fo3Af38TrB2GH+xDZhQD1uHBhQN3
+	429dTaWGwwmXm8GYROkNUr44er7dGS4p9cTrgcVxijNArwY89usKwmHG
+X-Gm-Gg: AZFdTZd68j17pLECQ9Xl+ny4w1PLOCaAmhYvku5fkxzcFOU3i3uNaBDUzBks5yYkU5/
+	tlwcUXoC0rgerd15KEPV8irad+C0IZOvrcG3eZxNF4ChjXClimGmnEyCXIxlhv7zKi+AtSwROx7
+	pRUY7Jltch6VUh9SIEPhh3mEn40vY+cxMRRq3sd4+5AJcLyYU4Oar1T5OKocunNYlzl20+6gunH
+	m0MUmXPQz+vftkXR6X+ZTIAjKATX+GQ/1081h/sado5oPUTLCqaeckMe7nUS5zWB0tWsRiGZqo0
+	BuSoji1LW+bp40EmKs5k+L5iDASmUER1TAyi7yY1E3vQhEg0iC77ra5mVTnGTVsjhdkV+eXKpAY
+	bmXr4oz4WU5nC/eRsc9Fx47rS4uF6VU1gMuwhnJ5T8r/Wv1R9a2vdyVYqjB1Qgz9XGuhedv9cvr
+	n2vi9GRQ4ArQE4+A8EQIYm3UpJmSzIr3qEGWlXdPZ0i/lKGJFObO3TFLytQripXqgljCtj4CJ5/
+	MHR2iWCkDJLf7dQvD42jz8OSCBWr5eIi3HW44yn7LNJhztoh/vhyHzCZpoopHn3kUD8W0YdwXZ/
+	7Hts3NzsAso/9h6VlRQIcnq92BoYwKJkRD3Y7A==
+X-Received: by 2002:a5d:5888:0:b0:48e:4300:c70e with SMTP id ffacd0b85a97d-4abb46bc414mr72657462f8f.46.1796181337234;
+        Tue, 01 Dec 2026 19:15:37 -0800 (PST)
+Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.15.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 19:15:35 -0800 (PST)
+From: Eric Curtin <ericcurtin17@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: Eric Curtin <eric.curtin@docker.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	ceph-devel@vger.kernel.org,
+	ecryptfs@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	gfs2@lists.linux.dev,
+	linux-afs@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-btrfs@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org,
+	linux-ext4@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-nfs@vger.kernel.org
+Subject: [RFC PATCH v2 00/22] fs: Prepare for boot-time page size selection on arm64
+Date: Wed,  2 Dec 2026 03:15:03 +0000
+Message-ID: <20261202031533.1665444-1-ericcurtin17@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: ecryptfs@vger.kernel.org
 List-Id: <ecryptfs.vger.kernel.org>
 List-Post: <mailto:ecryptfs@vger.kernel.org>
@@ -173,81 +105,62 @@ List-Subscribe: <mailto:ecryptfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:ecryptfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ecryptfs+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-hfs_iget() returns NULL both for a catalog record that is neither a
-file nor a directory and for a failed iget5_locked(). hfs_lookup() turns
-that into -EACCES and hfs_fill_super() into -EINVAL.
+From: Eric Curtin <eric.curtin@docker.com>
 
-Return ERR_PTR(-EIO) for the unexpected record type, the error
-hfs_read_inode() returns for a bad record, and ERR_PTR(-ENOMEM) for a
-failed iget5_locked(), and pass the error on in both callers, so that
-hfs_iget() can forward the error of iget5_locked() once that returns
-ERR_PTR().
+This series is part of the boot-time page size selection work for arm64,
+posted as RFC [1]. With CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=y, PAGE_SIZE,
+PAGE_SHIFT and PAGE_MASK are variables chosen at boot with arm64.pagesize=,
+so code that needs a compile-time constant (array sizes, struct layouts,
+static initialisers, BUILD_BUG_ON(), case labels, #if) has to use the new
+PAGE_SIZE_MIN/PAGE_SIZE_MAX limits or a run-time value instead. For fixed
+page sizes both limits equal PAGE_SIZE, so behaviour should not change.
 
-Signed-off-by: Konstantin Adzer <info@massivetech.ru>
----
- fs/hfs/dir.c   | 2 --
- fs/hfs/inode.c | 8 +++++---
- fs/hfs/super.c | 4 +++-
- 3 files changed, 8 insertions(+), 6 deletions(-)
+The patches here convert filesystems. They apply on top of the core series
+[1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independent
+of each other. Patches authored by Ryan Roberts come from his v1 [2],
+updated for v7.4-rc5. The full tree is at:
+  https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
 
-diff --git a/fs/hfs/dir.c b/fs/hfs/dir.c
-index f6b97da19788..b6b8945712a9 100644
---- a/fs/hfs/dir.c
-+++ b/fs/hfs/dir.c
-@@ -35,8 +35,6 @@ static struct dentry *hfs_lookup(struct inode *dir, struct dentry *dentry,
- 			inode = ERR_PTR(res);
- 	} else {
- 		inode = hfs_iget(dir->i_sb, &fd.search_key->cat, &rec);
--		if (!inode)
--			inode = ERR_PTR(-EACCES);
- 	}
- 	hfs_find_exit(&fd);
- 	return d_splice_alias(inode, dentry);
-diff --git a/fs/hfs/inode.c b/fs/hfs/inode.c
-index 7e590e1308ea..b836b2f8d544 100644
---- a/fs/hfs/inode.c
-+++ b/fs/hfs/inode.c
-@@ -433,7 +433,7 @@ static int hfs_read_inode(struct inode *inode, void *data)
-  *
-  * Given the MDB for a HFS filesystem, a 'key' and an 'entry' in
-  * the catalog B-tree and the 'type' of the desired file return the
-- * inode for that file/directory or NULL.  Note that 'type' indicates
-+ * inode for that file/directory or an ERR_PTR().  Note that 'type' indicates
-  * whether we want the actual file or directory, or the corresponding
-  * metadata (AppleDouble header file or CAP metadata file).
-  */
-@@ -451,10 +451,12 @@ struct inode *hfs_iget(struct super_block *sb, struct hfs_cat_key *key, hfs_cat_
- 		cnid = be32_to_cpu(rec->file.FlNum);
- 		break;
- 	default:
--		return NULL;
-+		return ERR_PTR(-EIO);
- 	}
- 	inode = iget5_locked(sb, cnid, hfs_test_inode, hfs_read_inode, &data);
--	if (inode && (inode_state_read_once(inode) & I_NEW))
-+	if (!inode)
-+		return ERR_PTR(-ENOMEM);
-+	if (inode_state_read_once(inode) & I_NEW)
- 		unlock_new_inode(inode);
- 	return inode;
- }
-diff --git a/fs/hfs/super.c b/fs/hfs/super.c
-index 7abc0e61a222..809da672fb0f 100644
---- a/fs/hfs/super.c
-+++ b/fs/hfs/super.c
-@@ -378,8 +378,10 @@ static int hfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	res = -EINVAL;
- 	root_inode = hfs_iget(sb, &fd.search_key->cat, &rec);
- 	hfs_find_exit(&fd);
--	if (!root_inode)
-+	if (IS_ERR(root_inode)) {
-+		res = PTR_ERR(root_inode);
- 		goto bail_no_root;
-+	}
- 
- 	if (is_bad_inode(root_inode)) {
- 		iput(root_inode);
--- 
-2.56.1
+Testing: allmodconfig with the option enabled builds cleanly on arm64
+with all of these applied, and the defconfig kernel boots to userspace
+with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
+this series is not otherwise exercised on hardware.
+
+Tool use: these conversions were prepared with an LLM coding assistant
+(opencode with Claude Sonnet), driven by build errors and followed by an
+automated review pass. I have not hand-audited every patch, so please
+review with that in mind and tell me where you would prefer a different
+approach for your subsystem.
+
+[1] https://lore.kernel.org/all/20261201015240.1017259-1-ericcurtin17@gmail.com/
+[2] https://lore.kernel.org/all/20241014105514.3206191-1-ryan.roberts@arm.com/
+
+Eric Curtin (17):
+  smb: client: Use PAGE_SIZE_MIN in the lock element build checks
+  fs/resctrl: Define the kernfs_ops as page-size variables
+  ocfs2: Use PAGE_SIZE_MIN/MAX for the page-count limits
+  ntfs3: Use MAX_BUF_PER_PAGE_SIZE_MAX for struct ntfs_buffers
+  ntfs: Use PAGE_SIZE_MIN in NTFS_WOF_MAX_PAGES
+  nilfs2: Test PAGE_SIZE at run time in the rec_len conversions
+  jfs: Use PAGE_SIZE_MAX to size the metapage anchor arrays
+  isofs: Use PAGE_SIZE_MAX for zisofs_sink_page
+  ext4: Use PAGE_SIZE_MAX for the inline KUnit test data buffer
+  ext2: Test PAGE_SIZE at run time in the rec_len conversions
+  erofs: Make the decompressor bounce buffers flexible arrays
+  ecryptfs: Resolve the PAGE_SIZE cache sizes at cache creation time
+  dlm: Use PAGE_SIZE_MIN in the lowcomms buffer size build check
+  cramfs: Allocate the read buffers at init time
+  ceph: Use PAGE_SHIFT_MIN in the ceph_fscrypt_blocks() build check
+  btrfs: Use PAGE_SIZE_MAX in a static_assert and min_t() for PAGE_SHIFT
+  afs: Use PAGE_SIZE_MAX to size struct afs_xdr_dir_page
+
+Ryan Roberts (5):
+  fuse: Check CUSE and ioctl buffer sizes against PAGE_SIZE_MIN
+  btrfs: Use PAGE_SIZE_MAX and PAGE_SIZE_MIN for compile-time checks
+  NFSv4: Use PAGE_SIZE_MIN to size ACL and xattr page arrays
+  coredump: Use PAGE_SIZE_MIN for the zero-fill buffer
+  fat: Use MAX_BUF_PER_PAGE_SIZE_MAX to size buffer_head arrays
 
