@@ -1,57 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.166
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797109803;
-	b=PaVoDE0w5DxOuUt8lWujnTwJyDgD5LaN44t72Al03B5RxJs+c2gJwAQsll7q8CAINj0q
-	 PXTi7H0IaIIj4TJx7seagucPCUPX7uhCt0USw8S44+WTqTko5XxdM4D8+SFZhQ35i6g/Q
-	 q7CSfUN3D7TuYuhuqUMyCn/w2T/QfDD1aqNGKg797YVKiL4LmI3vNUJ2XCb8CCMumGnPl
-	 DHzQ1e5taniSPKUyRS2f3/vPrWHssGTb2Opdbu6/+42ilMV/lrFmVr4iNCzYab6eO8Xjs
-	 aLV6Y22IdYONsgNdoPuJxlNoU4uf/pexevcGPUveU2roEW11SbYbObUZzhQ4golL4GA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797109803;
-	h=DMARC-Filter:DKIM-Signature:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:From:To:Message-ID:X-SimpleLogin-Type:
-	 X-SimpleLogin-EmailLog-ID:X-SimpleLogin-Want-Signing;
-	bh=UTr5iN6DeGqYNxrH0AMivJmZ1fflP/aGO+tmVtH1ueM=;
-	b=XKaoXlGue6o2/VPhDwkpkWl5z2QsNiooCZ13fr5jpwKzbA/8YywDT0OwSVjvGDaJFaTm
-	 oAioFMkalUgBlUxhX0i05TH3en7Z6/E7jDsChRZWvXyxl9YnvOLPun4eImErK7TXJhysV
-	 iJbdZ3Auji1zYC5pMGHKHWn3JLPoJ/4LAc1WY4lleB6tasYtqH/kllVS5+MXSfNeaVn87
-	 EhdIFSqfKlGpWh9P4/Bv66U/RR/8Ub9TDn557WfzijlT5OnUwRQXdBshu/5BiOs43MXL2
-	 0a5x6Kw+YQbvb05YmI/dlB++Z4S4/MndxgLTtzkISygalkgHrVpj2gDOfBPCdO1HCkA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=simplelogin.com;
-	spf=pass smtp.mailfrom=simplelogin.com;
-	dkim=pass header.d=simplelogin.com header.i=@simplelogin.com header.a=rsa-sha256 header.s=dkim header.b=YDb+wU67;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.166
-Received: from mail-200166.simplelogin.co (mail-200166.simplelogin.co [176.119.200.166])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797122197;
+	b=ZXsKcR/NrZnML2lnEUy2j5GpP1wdq5MC0pP4fziZHpIcrboivppQ6jgsP9K9oNKLFPR2
+	 RFMbYYT8Mf4Mi/GcWdYLBO+lqx+pXsMBXr3MMXGEQ03IVWE8CxvM74gDHgT9wDKUblOEv
+	 gfsXXGu33YvITcpP21BAokOlX6iYRIYxTbAgCiu6K6koC69ehHBC3YgT6XCPuGB3Rambb
+	 9Qkj2UqU6yfachY8+hTth/ncZGtiYGFxcpKo5Oz4R8fx6rn7+u3Bv764Bx/pFwOi7srf4
+	 peOaN3rfKh78sOV9DS2H28lXnhwIOkPpcEMadVi6+tg81Y40N6unDep64JNu5zsednQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797122197;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=J8+p12TFv8chuublNVfJDgBlLhnAOAIcnmPr9T3WguU=;
+	b=NkDTraOrPgGLTNNQMWGLjliQ8kUm4qzugptAJY2jPHigEUZM/+FZKVquQb+84OKz2yLd
+	 Fmpyyo33jes2KiD+sbaTHkYMUgjnFlQN3GpKFZe2Smq2DDu/Rrm3mcbhrcaBJ0uU6XMGd
+	 SfdzACTjjeikxPAGyXTkRDtK+n43q0CBslBkfvGSyNk5jhJyBvLdBeQNbB0dw/gMLeQyu
+	 RVBg/5hoSGfg2mVsMO952vYzJa3ahOMUi7ktNOuo6QVyNMOkf1bBLtRRwMY3f6UzOcLDz
+	 U6raENZrdBwswdUfwAk7mCTg8qt2JNvhpLy0hFRHRMLGgI6oejjlavBsnrGchS2D8lQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LomtB2AK;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D87606A31A
-	for <ecryptfs@vger.kernel.org>; Sat, 12 Dec 2026 21:10:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D87606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=simplelogin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=simplelogin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C83606A31A
+	for <ecryptfs@vger.kernel.org>; Sun, 13 Dec 2026 00:36:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27C83606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=simplelogin.com header.i=@simplelogin.com header.a=rsa-sha256 header.s=dkim header.b=YDb+wU67
-ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1797109795;
-	cv=none; b=pfgJX7zEOIfv3QJC9TVsBAU2k11HbaCHTe3ElrtZNXeeMC6vvdPXnIAhkRswabHqzSbNOXGVx+5Zce4NMp7V9eUZEUKCWOE2ncjDyQLZPGGp9QU4RL4qqXYh2h4Yoh1RrL8zrCrJ3RVR6tBc3eE/2Q1g1MquYfWBO2/INvPflUKjNWReOgLVQvm4KS34Sc5vWOnG668e7WNZud4ACLU6PrmJgqOQ2RWY9NEpZTBvt8HIrb8jrVQ90PY0AlOI1e+z0csJYR5PaGfA2dSGMltE9vcBBggr+n3GVFa0BPDvbvtGZdkhQ7dIDwE5IzqWfs6cnVuvJbzS0ncjWm4hwTdLHA==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
-	t=1797109795; c=relaxed/simple;
-	bh=lZppf6XDPpvocUVUmQo7iS0UXVQkdmHW7w4B1lx6l5Q=;
-	h=Date:Subject:From:To; b=OqlzVZWBGlAeCatlnQvmSQo94CoIt5ZpiCtfwA4zp4JPhkiZo9IiHkKAEBbPUYJ985dNoO8wQ3B4yLSwhLMk/MGuxp/TwH5o6o4ZC6dpPp4v39QKrKZ8SLfOEkD8UVaeAsyZbEajtD84kKJtSkIwHFkPs+3VGONXr01uRb+1LUHDzqXMqw8gFw8TFMJei2/TLs/pggmxTNWmm7U/iarSfDIeBjzKu/zk+4bK9t1W71QSTXTSatGBkvZ8n2hHfZsjX/0xl5EBC9MlJJCcFGRAs/dLuSIR9qXgf4QhrGdpHfeHqw4uJsvq15IkgFhcN8h/hcUkOWrlR6tmljVHTOrE0g==
-ARC-Authentication-Results: i=1; mail.protonmail.ch
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simplelogin.com;
-	s=dkim; t=1797109795;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=UTr5iN6DeGqYNxrH0AMivJmZ1fflP/aGO+tmVtH1ueM=;
-	b=YDb+wU67gs9ruoXrQK3K2mvkwv/cEnVKe0eTTI6uIeqPrJHDffqQsw+qUMz+SREP4qsZJ5
-	ji+w4bPr37BC17h5FjrZ7eQJJ4VTzgbuFR8HPXJLesaOZmWBZfGbo+VgKluVdiVvhGraL/
-	HYkVxBht++aO67Fx0kLsIKD/HH4nrtU=
-Date: Sat, 12 Dec 2026 21:09:48 +0000
-Subject: Re: ecryptfs: stale POSIX ACL returned after set_acl (cached ACL
- never invalidated)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LomtB2AK
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f04e3bf46dso18134125ad.2
+        for <ecryptfs@vger.kernel.org>; Sat, 12 Dec 2026 16:36:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797122196; x=1797726996; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=J8+p12TFv8chuublNVfJDgBlLhnAOAIcnmPr9T3WguU=;
+        b=LomtB2AKmNQJfqdKuXF+dxmMrjw5QlzA06D3tzQaOPawNCQrgitR2nn9xst/VoEaBr
+         hG6kYOxLSTQaGoe2dj90L3gE3UxJWUQ2qNWCjEP0/sRVCadUoV+GUu4f9fmk1MqtsBGH
+         J79QcA9OAOA7Uuqj4ohboKXLPwIcNu+NtZY64VPsi8lQHpbGsEm9JdkJSQK/ogo6Lk3H
+         bkTW4j0ky/8GBENRrIloDkmnQkiAjcwzyoYzt8j7oAGKgCuNtWWk5kKl5MEHeMO6BOI2
+         FjHQ6X2O2UwITJ+bo2NchzEXZhAYbOuzy0IHwe2aznL8OYtl6WBB9dy/LoSgZwIx8K64
+         9tqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797122196; x=1797726996;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=J8+p12TFv8chuublNVfJDgBlLhnAOAIcnmPr9T3WguU=;
+        b=D2dsGeHXvVL0YSBpuORepq58V+31i9US1vpUERFj/LZQ7TzJ+4yqGNRsSC7iesf97z
+         dbrf5Df+WPzlmcIADWJWR1FcWLXK+S4oehot6n1NDYUWe7h8BcH2FidQ1z+zvQkXE6oD
+         Cn/FsR85s5T0KEJCXc/UR9HYtuiyQE74+e9/CmAFZo2u2lL02w+NJg+J7oo7aIqsRglp
+         YrgwfgMcTanBIWcQ/MIO7I55v/hW6+JW4PimvHk/CIW55Wa+j2ZjzuTF/qwDOqLcgUyv
+         gGxy7+PAHBQNHPFRZMyWC3vTeyT+9zPX1i+ZWyuDUx2bMJmkQmteJoP18oaW2e4sowbQ
+         j0nQ==
+X-Forwarded-Encrypted: i=1; AL+hErFxVBfxAZ1BH7Hu9VysuHHFqanqcUjUyVs2cPXLeD6VCezPy4mvP1fmSZA+yFw6+ymj3JhxQTxatg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPdO+3tXaaJDabOjb5nzX96DTUpI051fpdssqpnWa0YytxgRom
+	dNlBz/BTmu1Khc88xzh68PRWk4UZkUESylAxs4r2nyTnlNlf2tHRtd3B
+X-Gm-Gg: AZFdTZc53fdtffOPwOKH1vDHfykzrOidJvSsczANyN6CFyK3J+lhYV0bfSUTChdApgl
+	i7nA3S6RhxGUdmfcc7eCbyTOSToT+clXzG/X9s57tYuLByMk/Mkl1JOWAs19rcYFpx0VJitTdQz
+	8Q2V1vEveL58nmZagkvNSgSOlfOsDQrN/ME1x9AVnblrN474m2nGOe7lLbock/AyfKK4ynhmBlr
+	iIX1ax9v90LIQWXrTZibo/bZcJmvN63NfT3uqP63dmMuxuYesuMKfP40bwjhqT+cXzNIXCfgqZe
+	2ZjcIJX5+llzspP+PzGixmqpVYtFwbiUah8NXYpNZxR9/Qo3WhRLwS3T4byRUH5ZKrkIX7S3r0x
+	E6e9EYgP4VHVxHol5YU3SQh7Q5snwipyoBA3AC0f7KZ1sS7BNu1h5iVDAy1lVL6VL8qrCKBNR4s
+	k5llilP61b54TS0FVkoa5uY+lBhqKjMU9qLwSDpQ7BOr/PIbbuCrdPT4UsMg28lg1HW6pFmOjLX
+	aA11ZY9liw6aE5DBd11J6p5MErYknrCnTyWfmE76zHHA0Tk7uFaaNunT2CcytgdKzM8SY+t9Lp7
+	kXRxz/icezXf+95eOsTX0XXONWY9Ja3Mq3gKU5uDO2aONxLoGGc=
+X-Received: by 2002:a17:902:d548:b0:2f4:9703:a118 with SMTP id d9443c01a7336-2f4a93e8df3mr16571885ad.18.1797122196483;
+        Sat, 12 Dec 2026 16:36:36 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac5:55f0:18be::277:27])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9c04dsm9360165ad.62.2026.12.12.16.36.21
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 12 Dec 2026 16:36:36 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: Jeff Layton <jlayton@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org,
+	NeilBrown <neil@brown.name>,
+	Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	Matthew Wilcox <willy@infradead.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Benjamin LaHaise <bcrl@kvack.org>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	Chuck Lever <cel@kernel.org>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Tyler Hicks <code@tyhicks.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Jan Harkes <jaharkes@cs.cmu.edu>,
+	Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	linux-nfs@vger.kernel.org,
+	linux-unionfs@vger.kernel.org,
+	ecryptfs@vger.kernel.org,
+	linux-cifs@vger.kernel.org,
+	codalist@coda.cs.cmu.edu,
+	linux-block@vger.kernel.org,
+	io-uring@vger.kernel.org,
+	linux-aio@kvack.org,
+	linux-mm@kvack.org,
+	nvdimm@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-ext4@vger.kernel.org
+Subject: Re: [RFC PATCH] fs: report writeback errors to fsync after a synchronous write
+Date: Sun, 13 Dec 2026 08:36:11 +0800
+Message-ID: <20261213003611.85837-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <9be145a514f2d784195d978bd2e28ed2613c1fd5.camel@kernel.org>
+References: <20261212150819.32498-1-dingf3ng@gmail.com> <9be145a514f2d784195d978bd2e28ed2613c1fd5.camel@kernel.org>
 X-Mailing-List: ecryptfs@vger.kernel.org
 List-Id: <ecryptfs.vger.kernel.org>
 List-Post: <mailto:ecryptfs@vger.kernel.org>
@@ -61,64 +131,37 @@ List-Unsubscribe: <mailto:ecryptfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ecryptfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: kernel-lists.cross193@simplelogin.com
-To: ecryptfs@vger.kernel.org
-Message-ID: <179710979512.8.14830287654928996563.1856489232@simplelogin.com>
-X-SimpleLogin-Type: Reply
-X-SimpleLogin-EmailLog-ID: 1856489232
-X-SimpleLogin-Want-Signing: yes
+Content-Transfer-Encoding: 8bit
 
-Hello,
+On Sat, 2026-12-12, Jeff Layton wrote:
+> I don't think you want a separate errseq_t for this.
+>
+> What we should do instead is just take a sample of the inode's errseq_t
+> before doing the synchronous write and then check for errors vs. that
+> sample after doing the writeback.
 
-ecryptfs returns a stale POSIX ACL after the ACL is changed through the
-ecryptfs mount. The new ACL is enforced, but getxattr/getfacl keeps
-returning the ACL that was first read. Seen on Ubuntu 6.8.0-155-generic;
-the code in question is the same in v6.8 and in current mainline.
+That's better, struct file stays as it is. I'll do that in v2.
 
-Reproduce (as the owner, in a directory on an ecryptfs mount, with a
-second uid U):
+I think the sample has to be advanced, though. If nobody has seen an older
+error yet, errseq_sample() returns 0, and errseq_check() against 0 would fail
+every synchronous write until somebody calls fsync(). With
+errseq_check_and_advance() on the local sample, only the first one fails.
+fsync() still returns the error, because f_wb_err has not moved.
 
-  mkdir d
-  getfacl d                  # first read; no entry for U
-  setfacl -m u:U:rwx d       # exit 0
-  getfacl d                  # still shows no entry for U
-  # as U: creating a file in d succeeds, so the new ACL is in force
+> The main difficulty is that the vfs_fsync_range() call in
+> generic_write_sync needs a mechanism to tell the ->fsync() op not to
+> check_and_advance because you plan to do it yourself for that case.
 
-chmod, repeating the command and vm.drop_caches=3D2 do not refresh the
-listing. The same steps on the lower ext4 filesystem behave correctly.
+Would a flag in the datasync argument be OK? It already reaches every
+->fsync(), and the filesystems could pass it on to
+file_write_and_wait_range() and file_check_and_advance_wb_err(), which have
+about 35 callers. But many filesystems test datasync as a bool, so they
+would have to mask the flag, or an O_SYNC write would turn into O_DSYNC
+there. Or do you have something else in mind?
 
-Cause, from reading the source: ecryptfs_get_acl() goes through
-vfs_get_acl() on the lower dentry, and __get_acl() in fs/posix_acl.c
-caches the result in the ecryptfs inode's i_acl / i_default_acl.
-ecryptfs_set_acl() then does
+By the way, QEMU can hit this bug. Since 10.0, with aio=io_uring and
+cache=writeback, it sends plain writes, RWF_DSYNC writes and fsync on the
+same open file. When I made a plain write fail in writeback, the next
+RWF_DSYNC write returned EIO, its retry worked, and the fsync returned 0.
 
-  rc =3D vfs_set_acl(&nop_mnt_idmap, lower_dentry,
-                   posix_acl_xattr_name(type), acl);
-  if (!rc)
-          fsstack_copy_attr_all(d_inode(dentry), lower_inode);
-
-and never calls forget_cached_acl() or set_cached_acl() on the ecryptfs
-inode, so the first-read ACL is returned from the cache from then on.
-overlayfs avoids the same problem by setting
-inode->i_acl =3D inode->i_default_acl =3D ACL_DONT_CACHE in ovl_fill_inode(=
-).
-
-Practical effect: setfacl(1) reads the current ACL, applies the change,
-and skips the setxattr when the result equals what it read. With a stale
-read, a request that happens to match the stale ACL is silently dropped
-(exit 0, no setxattr in strace), both for granting and for removing
-access, and entries not named in the command are rewritten from the
-stale copy. So a later "remove access for U" can be a no-op while U
-still has access.
-
-Suggested fix: either mark ecryptfs inodes ACL_DONT_CACHE at inode
-setup, as overlayfs does, or call forget_cached_acl(d_inode(dentry),
-type) in ecryptfs_set_acl() after a successful vfs_set_acl(). I can test
-a patch.
-
-Thanks,
-Mike Sizemore
-
-
+Ding Feng
